@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Hayao Miyazaki Movie is Your Soulmate?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            --primary: #4a7c59; /* Totoro Green */
+            --secondary: #87ceeb; /* Sky Blue */
+            --accent: #e09f3e; /* Catbus Yellow */
+            --background: #fdfcf0; /* Creamy paper */
+            --text: #2c3e50;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            margin: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), #2d5a3f);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            margin-top: 10px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            width: 100%;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-content {
+            padding: 30px;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Lora', serif;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #eee;
+            padding: 15px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background-color: #f9fff9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .option-btn .radio-circle {
+            height: 18px;
+            width: 18px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .option-btn:hover .radio-circle {
+            border-color: var(--primary);
+        }
+
+        /* Result Styles */
+        .result-container {
+            text-align: center;
+            display: none;
+            padding: 10px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .result-title {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .result-tagline {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .result-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #eee;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .result-image-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.4));
+        }
+
+        .result-desc {
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: left;
+            background: #f4f8f4;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .traits-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .trait-badge {
+            background: var(--secondary);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .restart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .restart-btn:hover {
+            background: #3d6649;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decorative clouds */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            z-index: 0;
+        }
+        .cloud-1 { width: 100px; height: 40px; top: 20px; left: -50px; animation: float 15s infinite linear; }
+        .cloud-2 { width: 140px; height: 60px; top: 100px; right: -60px; animation: float 20s infinite linear reverse; }
+
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(800px); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+
+<div class="container">
+    <div class="header">
+        <h1>The Miyazaki Soul Quiz</h1>
+        <p>Discover which world you truly belong to.</p>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="quiz-content" id="quiz-box">
+        <div class="question-text" id="question">Loading Question...</div>
+        <div class="options-grid" id="options">
+            <!-- Options will be generated here -->
+        </div>
+    </div>
+
+    <div class="quiz-content result-container" id="result-box">
+        <div class="result-image-placeholder" id="result-img"></div>
+        <h2 class="result-title" id="result-title">Movie Title</h2>
+        <p class="result-tagline" id="result-tagline">Theme of the movie</p>
+        
+        <div class="traits-container" id="result-traits">
+            <!-- Traits badges -->
+        </div>
+
+        <div class="result-desc" id="result-desc">
+            Description goes here.
+        </div>
+
+        <button class="restart-btn" onclick="restartQuiz()">Take Quiz Again</button>
+    </div>
+</div>
+
+<script>
+    /* Mapping Logic:
+       Each answer increments scores for specific movie archetypes.
+       Archetypes:
+       1. WHIMSY (My Neighbor Totoro, Ponyo) - Childlike, gentle, low conflict.
+       2. SPIRIT (Spirited Away, Kiki) - Coming of age, finding purpose, magic in mundane.
+       3. EPIC (Princess Mononoke, Nausicaa) - High conflict, nature vs man, serious tones.
+       4. DREAM (Howl's Moving Castle, Castle in the Sky) - Romance, adventure, fantasy elements.
+       5. REALISM (The Wind Rises, Porco Rosso) - Melancholic, historical, adult themes, flight.
+       6. REFLECTION (The Boy and the Heron) - Grief, acceptance, surrealism, legacy.
+    */
+
+    const questions = [
+        {
+            text: "It's a perfect Sunday morning. How do you spend it?",
+            options: [
+                { text: "Sleeping in and enjoying a slow breakfast in the garden.", type: "WHIMSY", weight: 2 },
+                { text: "Working on a personal craft or hobby I'm passionate about.", type: "SPIRIT", weight: 2 },
+                { text: "Hiking deep into the woods or mountains.", type: "EPIC", weight: 2 },
+                { text: "Reading a book about a far-off land or sketching designs.", type: "REALISM", weight: 2 }
+            ]
+        },
+        {
+            text: "What is your relationship with technology?",
+            options: [
+                { text: "It is a necessary evil that often destroys nature.", type: "EPIC", weight: 3 },
+                { text: "I love the mechanics of old planes and steam engines.", type: "REALISM", weight: 3 },
+                { text: "It's useful, but I prefer magic and intuition.", type: "DREAM", weight: 2 },
+                { text: "I don't really think about it; I live in the moment.", type: "WHIMSY", weight: 2 }
+            ]
+        },
+        {
+            text: "Which flaw do you struggle with the most?",
+            options: [
+                { text: "Self-doubt and feeling like an impostor.", type: "SPIRIT", weight: 3 },
+                { text: "A deeply held anger or grudge against injustice.", type: "EPIC", weight: 3 },
+                { text: "Vanity or running away from responsibility.", type: "DREAM", weight: 3 },
+                { text: "Cynicism and feeling disconnected from the world.", type: "REALISM", weight: 3 }
+            ]
+        },
+        {
+            text: "Choose a magical companion.",
+            options: [
+                { text: "A sarcastic fire demon who talks too much.", type: "DREAM", weight: 2 },
+                { text: "A giant, silent forest spirit who naps a lot.", type: "WHIMSY", weight: 3 },
+                { text: "A wise wolf or animal god who can speak.", type: "EPIC", weight: 2 },
+                { text: "A black cat who may or may not talk.", type: "SPIRIT", weight: 2 }
+            ]
+        },
+        {
+            text: "What kind of landscape brings you peace?",
+            options: [
+                { text: "A small town by the sea with cobblestone streets.", type: "SPIRIT", weight: 2 },
+                { text: "An ancient, untouched forest thick with moss.", type: "EPIC", weight: 3 },
+                { text: "High above the clouds, looking down at the world.", type: "REALISM", weight: 3 },
+                { text: "A cozy house in the countryside near a bus stop.", type: "WHIMSY", weight: 3 }
+            ]
+        },
+        {
+            text: "How do you handle conflict?",
+            options: [
+                { text: "I try to negotiate and understand both sides.", type: "EPIC", weight: 1 },
+                { text: "I face it head-on, even if I have to fight.", type: "EPIC", weight: 2 },
+                { text: "I endure it quietly and focus on my duty.", type: "REALISM", weight: 2 },
+                { text: "I rely on my friends to help me get through it.", type: "DREAM", weight: 2 }
+            ]
+        },
+        {
+            text: "What is your favorite element?",
+            options: [
+                { text: "Wind/Air – Freedom and flight.", type: "REALISM", weight: 2 },
+                { text: "Water – Depth, adaptability, and mystery.", type: "WHIMSY", weight: 2 },
+                { text: "Fire – Passion, destruction, and warmth.", type: "DREAM", weight: 2 },
+                { text: "Earth – Stability, nature, and growth.", type: "EPIC", weight: 2 }
+            ]
+        },
+        {
+            text: "What life lesson do you currently need to hear?",
+            options: [
+                { text: "It's okay to take a break; you are enough just as you are.", type: "SPIRIT", weight: 3 },
+                { text: "You must live, even when the world is broken.", type: "REALISM", weight: 3 },
+                { text: "Find the beauty in the chaos and accept your true self.", type: "DREAM", weight: 3 },
+                { text: "Coexistence is hard, but hatred is not the answer.", type: "EPIC", weight: 3 }
+            ]
+        },
+        {
+            text: "Pick a food to eat right now.",
+            options: [
+                { text: "Bacon and eggs cooked over a fire.", type: "DREAM", weight: 1 },
+                { text: "A simple rice ball (onigiri) given by a friend.", type: "SPIRIT", weight: 2 },
+                { text: "A fresh cucumber or vegetable straight from the garden.", type: "WHIMSY", weight: 2 },
+                { text: "A sophisticated French dinner with red wine.", type: "REALISM", weight: 2 }
+            ]
+        },
+        {
+            text: "What is your pacing preference for a story (or life)?",
+            options: [
+                { text: "Slow, meditative, soaking in the small details.", type: "WHIMSY", weight: 3 },
+                { text: "Fast-paced adventure with high stakes.", type: "DREAM", weight: 2 },
+                { text: "A steady journey of personal growth.", type: "SPIRIT", weight: 2 },
+                { text: "Complex, layered, and slightly confusing.", type: "REFLECTION", weight: 3 }
+            ]
+        },
+        {
+            text: "What is your view on 'growing up'?",
+            options: [
+                { text: "It's a magical adventure, even if it's scary.", type: "SPIRIT", weight: 2 },
+                { text: "It means losing innocence, which is tragic.", type: "REALISM", weight: 2 },
+                { text: "I want to stay a child at heart forever.", type: "WHIMSY", weight: 2 },
+                { text: "It's about accepting the weight of the past.", type: "REFLECTION", weight: 3 }
+            ]
+        },
+        {
+            text: "Select a color palette.",
+            options: [
+                { text: "Vibrant Reds, Golds, and Deep Blues.", type: "DREAM", weight: 2 },
+                { text: "Soft Pastels, Greens, and Pinks.", type: "WHIMSY", weight: 2 },
+                { text: "Muted Earth Tones, Greys, and Forest Green.", type: "EPIC", weight: 2 },
+                { text: "Sepia tones, White, and Sky Blue.", type: "REALISM", weight: 2 }
+            ]
+        },
+        {
+            text: "What is the ultimate form of love?",
+            options: [
+                { text: "Unspoken understanding and shared solitude.", type: "REALISM", weight: 2 },
+                { text: "A bond that breaks curses and transcends appearance.", type: "DREAM", weight: 3 },
+                { text: "Pure, innocent care for family and friends.", type: "WHIMSY", weight: 2 },
+                { text: "A partnership forged in the heat of battle.", type: "EPIC", weight: 2 }
+            ]
+        },
+        {
+            text: "If you could change one thing about the world, what would it be?",
+            options: [
+                { text: "Stop the destruction of the environment.", type: "EPIC", weight: 3 },
+                { text: "Make people kinder and less greedy.", type: "SPIRIT", weight: 2 },
+                { text: "Bring back the magic and mystery we lost.", type: "REFLECTION", weight: 2 },
+                { text: "Eliminate war and borders.", type: "REALISM", weight: 2 }
+            ]
+        },
+        {
+            text: "Finally, pick a word that resonates with you.",
+            options: [
+                { text: "Flight.", type: "REALISM", weight: 1 },
+                { text: "Harmony.", type: "EPIC", weight: 1 },
+                { text: "Metamorphosis.", type: "DREAM", weight: 1 },
+                { text: "Home.", type: "WHIMSY", weight: 1 }
+            ]
+        }
+    ];
+
+    const results = {
+        "WHIMSY": {
+            title: "My Neighbor Totoro (1988)",
+            tagline: "Finding magic in the gentle moments of life.",
+            description: "You are a soul who values comfort, simplicity, and the innocence of childhood. Like *Totoro*, you understand that the best life isn't about grand battles, but about waiting for a bus in the rain with a friend or listening to the wind in the trees. You likely need a break from the noise of the modern world. This film reminds you that magic is right in your backyard if you look for it.",
+            color: "#4a7c59",
+            traits: ["Comfort", "Nature", "Childlike Wonder", "Peace"]
+        },
+        "SPIRIT": {
+            title: "Kiki's Delivery Service (1989)",
+            tagline: "The beauty of finding your own path.",
+            description: "You are likely at a crossroads, working hard to find your purpose or battling burnout. *Kiki's Delivery Service* is your story. It acknowledges that doing what you love can sometimes become a chore, and that losing your 'magic' temporarily is a natural part of growing up. Your result suggests you value independence but need to be reminded that it's okay to lean on others and take rest.",
+            color: "#e05a4c",
+            traits: ["Coming of Age", "Burnout", "Independence", "Kindness"]
+        },
+        "EPIC": {
+            title: "Princess Mononoke (1997)",
+            tagline: "To see with eyes unclouded by hate.",
+            description: "You carry a fire inside you. You are deeply concerned with justice, the environment, and the conflicts of the world. Unlike others who seek escape, you seek truth. *Princess Mononoke* matches your intensity. It doesn't offer easy answers, but it respects your intelligence and your passion. You are a warrior for what you believe in, constantly balancing compassion with action.",
+            color: "#2d5a3f",
+            traits: ["Activism", "Complexity", "Nature vs Man", "Intensity"]
+        },
+        "DREAM": {
+            title: "Howl's Moving Castle (2004)",
+            tagline: "A heart's heavy burden is the strongest magic.",
+            description: "You are a romantic and a dreamer, perhaps hiding your true self behind a carefully constructed exterior. *Howl's Moving Castle* is a chaotic, beautiful masterpiece that mirrors your complexity. It deals with insecurity, vanity, and the transformative power of love. You appreciate a story that is fast-paced and magical, but ultimately grounded in the connection between two flawed people.",
+            color: "#d4af37",
+            traits: ["Romance", "Magic", "Self-Acceptance", "Adventure"]
+        },
+        "REALISM": {
+            title: "The Wind Rises (2013)",
+            tagline: "The wind is rising! We must try to live.",
+            description: "You are an old soul. You appreciate history, craftsmanship, and the bittersweet nature of existence. You might feel that pure fantasy is too childish; you prefer stories that grapple with the reality of dreams versus the cost of pursuing them. *The Wind Rises* is a mature, artistic reflection on creativity and regret. It validates your contemplative and perhaps slightly melancholic outlook on life.",
+            color: "#87ceeb",
+            traits: ["Art", "History", "Melancholy", "Ambition"]
+        },
+        "REFLECTION": {
+            title: "The Boy and the Heron (2023)",
+            tagline: "How do you live?",
+            description: "You are introspective and perhaps dealing with a significant change or loss. You don't want simple answers; you want to explore the surreal layers of the subconscious. *The Boy and the Heron* is Miyazaki's most personal and abstract film. It matches your willingness to embrace the weird, the difficult, and the profound. You understand that building a world without malice starts from within.",
+            color: "#4b6cb7",
+            traits: ["Grief", "Surrealism", "Legacy", "Mystery"]
+        }
+    };
+
+    let currentQuestion = 0;
+    let scores = {
+        "WHIMSY": 0,
+        "SPIRIT": 0,
+        "EPIC": 0,
+        "DREAM": 0,
+        "REALISM": 0,
+        "REFLECTION": 0
+    };
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        document.getElementById('question').innerText = q.text;
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+
+        // Update progress bar
+        const progress = ((currentQuestion) / questions.length) * 100;
+        document.getElementById('progress').style.width = `${progress}%`;
+
+        q.options.forEach(opt => {
+            const btn = document.createElement('div');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<div class="radio-circle"></div><span>${opt.text}</span>`;
+            btn.onclick = () => selectOption(opt.type, opt.weight);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function selectOption(type, weight) {
+        scores[type] += weight;
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-box').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('progress').style.width = '100%';
+
+        // Find highest score
+        let maxScore = 0;
+        let resultType = "WHIMSY"; // Default
+
+        for (const [key, value] of Object.entries(scores)) {
+            if (value > maxScore) {
+                maxScore = value;
+                resultType = key;
+            } else if (value === maxScore) {
+                // Tie-breaker logic (simple random or preference)
+                if (Math.random() > 0.5) resultType = key;
+            }
+        }
+
+        const data = results[resultType];
+        
+        document.getElementById('result-title').innerText = data.title;
+        document.getElementById('result-title').style.color = data.color;
+        document.getElementById('result-tagline').innerText = data.tagline;
+        document.getElementById('result-desc').innerHTML = data.description;
+        
+        // Set background color of image placeholder
+        document.getElementById('result-img').style.backgroundColor = data.color;
+        document.getElementById('result-img').style.backgroundImage = `url('https://source.unsplash.com/800x400/?${data.traits[1]},nature')`; // Fallback dynamic image
+
+        const traitsContainer = document.getElementById('result-traits');
+        traitsContainer.innerHTML = '';
+        data.traits.forEach(trait => {
+            const span = document.createElement('span');
+            span.className = 'trait-badge';
+            span.style.backgroundColor = data.color;
+            span.innerText = trait;
+            traitsContainer.appendChild(span);
+        });
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        scores = { "WHIMSY": 0, "SPIRIT": 0, "EPIC": 0, "DREAM": 0, "REALISM": 0, "REFLECTION": 0 };
+        document.getElementById('quiz-box').style.display = 'block';
+        document.getElementById('result-box').style.display = 'none';
+        loadQuestion();
+    }
+
+    // Initialize
+    loadQuestion();
+
+</script>
+
+</body>
+</html>
